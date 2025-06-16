@@ -1,9 +1,9 @@
-## ---- eval=FALSE--------------------------------------------------------------
-#  # if (!require("devtools")) {
-#  #   install.packages("devtools")
-#  # }
-#  #
-#  # devtools::install_github("EarthSystemDiagnostics/sedproxy")
+## ----eval=FALSE---------------------------------------------------------------
+# # if (!require("devtools")) {
+# #   install.packages("devtools")
+# # }
+# #
+# # devtools::install_github("EarthSystemDiagnostics/sedproxy")
 
 ## ----knitr_options------------------------------------------------------------
 knitr::opts_chunk$set(echo=TRUE, message = FALSE, warning = FALSE,

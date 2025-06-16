@@ -1,6 +1,6 @@
 Package: sedproxy
 Title: Simulation of Sediment Archived Climate Proxy Records
-Version: 0.7.5
+Version: 0.7.6
 Authors@R: c(person("Thomas", "Laepple", email = "tlaepple@awi.de", role = c("aut")), 
     person("Andrew", "Dolman", email = "andrew.dolman@awi.de", role = c("aut", "cre")))
 Description: Proxy forward modelling for sediment archived climate proxies such 
@@ -13,7 +13,7 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-gb
 LazyData: true
-RoxygenNote: 7.2.0
+RoxygenNote: 7.3.2
 Depends: R (>= 3.5.0)
 Imports: stats, mvtnorm, dplyr, tidyr, ggplot2, rlang
 Suggests: testthat, knitr, rmarkdown
@@ -21,9 +21,9 @@ VignetteBuilder: knitr
 URL: https://earthsystemdiagnostics.github.io/sedproxy/,
         https://github.com/EarthSystemDiagnostics/sedproxy
 NeedsCompilation: no
-Packaged: 2023-02-26 10:27:59 UTC; Andrew
+Packaged: 2025-06-15 17:33:02 UTC; andrew-dolman
 Author: Thomas Laepple [aut],
   Andrew Dolman [aut, cre]
 Maintainer: Andrew Dolman <andrew.dolman@awi.de>
 Repository: CRAN
-Date/Publication: 2023-02-26 10:50:02 UTC
+Date/Publication: 2025-06-16 19:40:02 UTC

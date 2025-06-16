@@ -327,7 +327,9 @@ ClimToProxyClim <- function(clim.signal,
     # in the mixed layer the bioturbation window is centred around the
     # bottom of the mixed layer
     timepoints.adj <- timepoints
-    timepoints.adj[mixed.layer.inds] <- 1 + bio.depth.timesteps + layer.width.years / 2
+    timepoints.adj[mixed.layer.inds] <- min(timepoints.adj) + 
+      bio.depth.timesteps + 
+      layer.width.years / 2
 
     #max.min.windows <- max.min.windows[valid.inds, , drop = FALSE]
 
@@ -555,11 +557,11 @@ ClimToProxyClim <- function(clim.signal,
     # in the mixed layer the bioturbation window is centred around the
     # bottom of the mixed layer
 
-    timepoints.adj[mixed.layer.inds] <- 1 +
+    timepoints.adj[mixed.layer.inds] <- min(timepoints.adj) +
       bio.depth.timesteps[mixed.layer.inds] +
       layer.width.years[mixed.layer.inds] / 2
 
-
+    
     max.min.windows[mixed.layer.inds, ] <-
     cbind(ceiling((n.bd+1) * bio.depth.timesteps[mixed.layer.inds] +
             layer.width.years[mixed.layer.inds] / 2), top.of.core)
@@ -1001,7 +1003,7 @@ MakePFMDataframe <- function(PFM){
   rtn <- dplyr::bind_rows(df, df2, df.smoothed)
 
   rtn <- droplevels(dplyr::filter(rtn, stats::complete.cases(.data$value)))
-  rtn <- dplyr::left_join(rtn, dplyr::select(sedproxy::stages.key, stage, scale, .data$label), by = "stage")
+  rtn <- dplyr::left_join(rtn, dplyr::select(sedproxy::stages.key, stage, scale, "label"), by = "stage")
   #rtn <- select(rtn, -plotting.colour, -plotting.alpha)
 
   return(rtn)
